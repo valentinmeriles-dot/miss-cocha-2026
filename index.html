@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Miss Cocha 2026 | Votación Oficial</title>
+    <meta name="description"
+        content="Vota por tus candidatas favoritas en Miss Cocha 2026 (Categoría Adultos e Infantil)." />
+    <meta property="og:title" content="Miss Cocha 2026 - Votación Oficial" />
+    <meta property="og:description" content="¡Apoya a tu candidata favorita en Categoría Adultos e Infantil!" />
+    <meta property="og:type" content="website" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --sky-light: #7dd3fc;
+            --sky-mid: #0ea5e9;
+            --blue-royal: #0369a1;
+            --blue-deep: #082f49;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            background: radial-gradient(circle at 50% 15%, #38bdf8 0%, #0284c7 38%, #075985 72%, #082f49 100%);
+            min-height: 100vh;
+            color: #ffffff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .sparkles-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .sparkle {
+            position: absolute;
+            background: radial-gradient(circle, #ffffff 0%, #bae6fd 45%, rgba(125, 211, 252, 0) 75%);
+            border-radius: 50%;
+            animation: twinkle var(--duration, 4s) ease-in-out infinite;
+            animation-delay: var(--delay, 0s);
+            opacity: 0;
+        }
+
+        .sparkle::before,
+        .sparkle::after {
+            content: '';
+            position: absolute;
+            background: #e0f2fe;
+            border-radius: 999px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 8px #7dd3fc, 0 0 14px #38bdf8;
+        }
+
+        .sparkle::before {
+            width: 180%;
+            height: 14%;
+        }
+
+        .sparkle::after {
+            width: 14%;
+            height: 180%;
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0;
+                transform: scale(0.4) rotate(0deg);
+            }
+
+            50% {
+                opacity: 0.95;
+                transform: scale(1.15) rotate(45deg);
+            }
+        }
+
+        .font-cinzel {
+            font-family: 'Cinzel', serif;
+        }
+
+        .metallic-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 45%, #93c5fd 75%, #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 4px 12px rgba(8, 47, 73, 0.65)) drop-shadow(0 0 20px rgba(125, 211, 252, 0.7));
+            letter-spacing: -0.02em;
+        }
+
+        .hero-banner {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.45), rgba(8, 47, 73, 0.75));
+            border: 1px solid rgba(186, 230, 253, 0.4);
+            box-shadow: 0 20px 50px rgba(8, 47, 73, 0.55), inset 0 0 35px rgba(125, 211, 252, 0.35);
+            backdrop-filter: blur(12px);
+        }
+
+        .glass-card {
+            background: linear-gradient(165deg, rgba(255, 255, 255, 0.16) 0%, rgba(12, 74, 110, 0.48) 100%);
+            border: 1px solid rgba(186, 230, 253, 0.32);
+            box-shadow: 0 12px 32px rgba(4, 24, 38, 0.4);
+            backdrop-filter: blur(12px);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(186, 230, 253, 0.75);
+            box-shadow: 0 18px 40px rgba(14, 165, 233, 0.35);
+        }
+
+        .photo-frame {
+            position: relative;
+            aspect-ratio: 3 / 4;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 35%, #0369a1 0%, #082f49 100%);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            transition: transform 0.4s ease;
+        }
+
+        .glass-card:hover .photo-frame img {
+            transform: scale(1.04);
+        }
+
+        .btn-celeste {
+            background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+            box-shadow: 0 4px 16px rgba(14, 165, 233, 0.5);
+            transition: all 0.2s ease;
+        }
+
+        .btn-celeste:hover:not(:disabled) {
+            background: linear-gradient(135deg, #7dd3fc 0%, #0369a1 100%);
+            box-shadow: 0 6px 22px rgba(56, 189, 248, 0.75);
+            transform: translateY(-1px);
+        }
+
+        .btn-celeste:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            filter: grayscale(0.35);
+        }
+
+        .btn-voted {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            box-shadow: 0 4px 16px rgba(16, 185, 129, 0.45);
+        }
+
+        .btn-share {
+            background: rgba(8, 47, 73, 0.65);
+            border: 1px solid rgba(186, 230, 253, 0.45);
+            color: #e0f2fe;
+            transition: all 0.2s ease;
+        }
+
+        .btn-share:hover {
+            background: rgba(14, 165, 233, 0.45);
+            border-color: #ffffff;
+        }
+
+        .tab-active {
+            background: linear-gradient(135deg, #e0f2fe 0%, #7dd3fc 100%);
+            color: #082f49;
+            box-shadow: 0 4px 20px rgba(125, 211, 252, 0.65);
+        }
+
+        .tab-inactive {
+            background: rgba(8, 47, 73, 0.55);
+            color: #e0f2fe;
+            border: 1px solid rgba(125, 211, 252, 0.3);
+        }
+
+        .tab-inactive:hover {
+            background: rgba(14, 165, 233, 0.35);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #082f49;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #38bdf8;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body class="selection:bg-sky-300 selection:text-sky-950">
+
+    <div id="sparkles" class="sparkles-container"></div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-4 pt-6 pb-16">
+        <!-- Barra Superior -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <div
+                class="flex items-center gap-2 bg-sky-950/60 border border-sky-300/30 px-3.5 py-1.5 rounded-full text-xs sm:text-sm backdrop-blur-md">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="font-medium text-sky-100">Votación Pública Oficial</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <button onclick="shareForInstagram()"
+                    class="btn-share px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+                    <svg class="w-3.5 h-3.5 text-sky-200" fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                    </svg>
+                    Instagram
+                </button>
+                <button onclick="shareToFacebook()"
+                    class="btn-share px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+                    <svg class="w-3.5 h-3.5 text-sky-200" fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z" />
+                    </svg>
+                    Facebook
+                </button>
+            </div>
+        </div>
+
+        <!-- Encabezado Principal -->
+        <header class="hero-banner rounded-3xl p-6 sm:p-10 text-center mb-8">
+            <div class="inline-flex items-center justify-center mb-2">
+                <svg width="64" height="40" viewBox="0 0 120 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M14 56L8 22L36 38L60 10L84 38L112 22L106 56H14Z" stroke="#e0f2fe" stroke-width="3.5"
+                        fill="rgba(56,189,248,0.28)" />
+                    <path d="M16 62H104" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round" />
+                    <circle cx="60" cy="7" r="4" fill="#ffffff" />
+                    <circle cx="8" cy="18" r="3" fill="#bae6fd" />
+                    <circle cx="112" cy="18" r="3" fill="#bae6fd" />
+                </svg>
+            </div>
+            <p class="text-xs sm:text-sm tracking-[0.35em] uppercase text-sky-200 font-semibold mb-1">
+                COCHABAMBA • BOLIVIA
+            </p>
+            <h1 class="metallic-title text-4xl sm:text-6xl font-extrabold uppercase leading-tight">
+                MISS COCHA 2026
+            </h1>
+            <p class="mt-3 text-xs sm:text-base text-sky-100/90 max-w-xl mx-auto">
+                Apoya a tus candidatas favoritas. Puedes emitir <strong>1 voto en Categoría Adultos</strong> y <strong>1
+                    voto en Categoría Infantil</strong> desde tu dispositivo.
+            </p>
+
+            <!-- Pestañas de Categoría -->
+            <div
+                class="mt-6 inline-flex flex-wrap justify-center gap-3 p-1.5 rounded-2xl bg-sky-950/50 border border-sky-300/25">
+                <button id="tab-Adultos" onclick="switchCategory('Adultos')"
+                    class="tab-active px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider cursor-pointer transition">
+                    👑 Categoría Adultos
+                </button>
+                <button id="tab-Infantil" onclick="switchCategory('Infantil')"
+                    class="tab-inactive px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider cursor-pointer transition">
+                    ✨ Categoría Infantil
+                </button>
+            </div>
+
+            <!-- Estado del voto en la categoría activa -->
+            <div id="category-status-banner"
+                class="hidden mt-5 mx-auto max-w-lg px-4 py-2 rounded-xl bg-emerald-500/20 border border-emerald-300/60 text-xs sm:text-sm text-emerald-100 font-medium">
+            </div>
+        </header>
+
+        <!-- Cuadrícula de Candidatas -->
+        <main id="candidates-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7"></main>
+
+        <!-- Pie de Página -->
+        <footer class="mt-14 pt-6 border-t border-sky-300/20 text-center text-xs text-sky-200/80">
+            <p class="font-cinzel tracking-widest text-sky-100 text-sm mb-1">MISS COCHA 2026 • VOTACIÓN OFICIAL</p>
+            <p>Comparte el enlace oficial en tus Historias de Instagram y Facebook.</p>
+        </footer>
+    </div>
+
+    <!-- Notificación Toast -->
+    <div id="toast"
+        class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-sky-950/95 border border-sky-300/70 text-white text-xs sm:text-sm font-medium shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300 text-center max-w-[90vw]">
+        Mensaje
+    </div>
+
+    <script>
+        // =========================================================================
+        // PEGA AQUÍ LA URL DE TU GOOGLE APPS SCRIPT (termina en /exec)
+        // =========================================================================
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwd_HgNZ7haB1g6wE7RgJbBveGMGToQAvk7kx642uIXWkvDoN76v38Uwmevi_9ruRMxOg/exec';
+
+        const DEVICE_ID_KEY = 'miss_cocha_2026_device_id';
+        const VOTED_PREFIX = 'miss_cocha_2026_voted_'; // + Adultos o Infantil
+
+        const CANDIDATES_BY_CATEGORY = {
+            Adultos: [
+                { id: 'a1', title: 'MISS SACABA', name: 'Esilda Fernández', photo: 'adu_sacaba.jpeg' },
+                { id: 'a2', title: 'SEÑORITA CERCADO', name: 'Nicole Mirela Veliz García', photo: 'adu_srtacercado.jpeg' },
+                { id: 'a3', title: 'MISS CHIMORÉ', name: 'Nicol Callisaya Antonio', photo: null },
+                { id: 'a4', title: 'MISS COLCAPIRHUA', name: 'Carla Alejandra Pilco Hidalgo', photo: 'adu_colcapirhua.jpeg' },
+                { id: 'a5', title: 'MISS QUILLACOLLO', name: 'Katherine Orellana Catary', photo: 'adu_quillacollo.jpeg' },
+                { id: 'a6', title: 'SEÑORITA VINTO', name: 'Juliana Agley Cuba Ovando', photo: null },
+                { id: 'a7', title: 'MISS CERCADO', name: 'Dalila Carvalho Serejo', photo: 'adu_cercado.jpeg' },
+                { id: 'a8', title: 'MISS CLIZA', name: 'Abril Madelaine Sahonero Claure', photo: 'adu_cliza.jpeg' }
+            ],
+            Infantil: [
+                { id: 'i1', title: 'REINA INFANTIL DE CLIZA', name: 'Megan Abril Aguayo Vargas', photo: 'inf_cliza.jpeg' },
+                { id: 'i2', title: 'REINA INFANTIL DE VINTO', name: 'Danae Cristal Rivas Rocha', photo: null },
+                { id: 'i3', title: 'REINA INFANTIL DEL TRÓPICO', name: 'Belén Tisco Soliz', photo: 'inf_tropico.jpeg' },
+                { id: 'i4', title: 'REINA INFANTIL DE CERCADO', name: 'Priyanka Lenny Arancibia Orellana', photo: 'inf_cercado.jpeg' },
+                { id: 'i5', title: 'REINA INFANTIL DE QUILLACOLLO', name: 'Linda Jhisel Gallego', photo: 'inf_quillacollo.jpeg' },
+                { id: 'i6', title: 'REINA INFANTIL DE SACABA', name: 'Lía Nicole Díaz Sanca', photo: 'inf_sacaba.jpeg' },
+                { id: 'i7', title: 'REINA INFANTIL DE TIQUIPAYA', name: 'Priscila Cruz Quispe', photo: 'inf_tiquipaya.jpeg' }
+            ]
+        };
+
+        let currentCategory = 'Adultos';
+        let isSubmitting = false;
+
+        function getDeviceId() {
+            let id = localStorage.getItem(DEVICE_ID_KEY);
+            if (!id) {
+                id = 'dev_' + Math.random().toString(36).substring(2, 10) + Date.now().toString(36);
+                localStorage.setItem(DEVICE_ID_KEY, id);
+            }
+            return id;
+        }
+
+        function getVotedId(category) {
+            return localStorage.getItem(VOTED_PREFIX + category);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 3600);
+        }
+
+        function switchCategory(category) {
+            currentCategory = category;
+            document.getElementById('tab-Adultos').className =
+                (category === 'Adultos' ? 'tab-active' : 'tab-inactive') +
+                ' px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider cursor-pointer transition';
+            document.getElementById('tab-Infantil').className =
+                (category === 'Infantil' ? 'tab-active' : 'tab-inactive') +
+                ' px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider cursor-pointer transition';
+            renderCandidates();
+        }
+
+        async function voteCandidate(id) {
+            if (isSubmitting) return;
+            if (getVotedId(currentCategory)) {
+                showToast(`Ya registraste tu voto en Categoría ${currentCategory}.`);
+                return;
+            }
+
+            const candidate = CANDIDATES_BY_CATEGORY[currentCategory].find(c => c.id === id);
+            if (!candidate) return;
+
+            if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes('PEGA_AQUI')) {
+                showToast('Error: falta configurar la URL de Google Sheets.');
+                return;
+            }
+
+            isSubmitting = true;
+            renderCandidates(id);
+
+            try {
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        category: currentCategory,
+                        title: candidate.title,
+                        name: candidate.name,
+                        deviceId: getDeviceId()
+                    })
+                });
+
+                localStorage.setItem(VOTED_PREFIX + currentCategory, candidate.id);
+                showToast(`✨ ¡Voto registrado para ${candidate.name}!`);
+            } catch (err) {
+                console.error(err);
+                showToast('Error de conexión. Intenta nuevamente.');
+            } finally {
+                isSubmitting = false;
+                renderCandidates();
+            }
+        }
+
+        function shareToFacebook() {
+            const url = encodeURIComponent(window.location.href);
+            window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, '_blank', 'noopener,noreferrer,width=600,height=500');
+        }
+
+        async function shareForInstagram() {
+            const shareUrl = window.location.href;
+            const shareText = '¡Vota por tus candidatas favoritas en Miss Cocha 2026!';
+            if (navigator.share) {
+                try {
+                    await navigator.share({ title: 'Miss Cocha 2026 - Votación Oficial', text: shareText, url: shareUrl });
+                    return;
+                } catch (e) { }
+            }
+            try {
+                await navigator.clipboard.writeText(shareUrl);
+                showToast('📋 Enlace copiado. Pégalo en tu Historia o Bio de Instagram.');
+            } catch (e) {
+                prompt('Copia este enlace para Instagram:', shareUrl);
+            }
+        }
+
+        function renderPlaceholderHtml(title) {
+            return `
+        <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-sky-800/70 to-sky-950/90">
+          <svg class="w-16 h-16 text-sky-300/80 mb-3" viewBox="0 0 120 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M14 56L8 22L36 38L60 10L84 38L112 22L106 56H14Z" stroke="currentColor" stroke-width="3.5" fill="rgba(125,211,252,0.18)"/>
+            <path d="M16 62H104" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+          <span class="text-xs uppercase tracking-widest text-sky-200/80 font-semibold">${title}</span>
+          <span class="mt-1 text-[11px] text-sky-300/60">Fotografía oficial próximamente</span>
+        </div>
+      `;
+        }
+
+        function renderCandidates(loadingId = null) {
+            const grid = document.getElementById('candidates-grid');
+            const list = CANDIDATES_BY_CATEGORY[currentCategory];
+            const votedId = getVotedId(currentCategory);
+            const banner = document.getElementById('category-status-banner');
+
+            if (votedId) {
+                const chosen = list.find(c => c.id === votedId);
+                banner.textContent = chosen
+                    ? `✓ Ya registraste tu voto en ${currentCategory} por ${chosen.name} (${chosen.title}).`
+                    : `✓ Ya registraste tu voto en Categoría ${currentCategory}.`;
+                banner.classList.remove('hidden');
+            } else {
+                banner.classList.add('hidden');
+            }
+
+            grid.innerHTML = list.map(c => {
+                const isVotedForThis = votedId === c.id;
+                const hasVotedAny = Boolean(votedId);
+                const isThisLoading = loadingId === c.id;
+
+                let btnText = 'VOTAR AHORA';
+                if (isThisLoading) btnText = 'REGISTRANDO VOTO...';
+                else if (isVotedForThis) btnText = '✓ VOTO REGISTRADO';
+                else if (hasVotedAny) btnText = 'VOTO COMPLETADO';
+
+                const mediaHtml = c.photo
+                    ? `<img src="${c.photo}" alt="${c.name} - ${c.title}" loading="lazy" onerror="this.parentElement.innerHTML = \`${renderPlaceholderHtml(c.title).replace(/`/g, '\\`')}\`" />`
+                    : renderPlaceholderHtml(c.title);
+
+                return `
+          <article class="glass-card rounded-2xl overflow-hidden flex flex-col">
+            <div class="photo-frame">
+              ${mediaHtml}
+              <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#082f49] via-[#082f49]/50 to-transparent pointer-events-none"></div>
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-bold tracking-wider uppercase bg-sky-950/75 border border-sky-300/60 text-sky-100 backdrop-blur-sm">
+                ${c.title}
+              </span>
+            </div>
+
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.18em] text-sky-200/85 font-semibold">
+                  ${c.title}
+                </p>
+                <h2 class="mt-1 font-cinzel text-lg font-bold text-white leading-snug">
+                  ${c.name}
+                </h2>
+              </div>
+
+              <button
+                onclick="voteCandidate('${c.id}')"
+                ${hasVotedAny || isSubmitting ? 'disabled' : ''}
+                class="mt-5 w-full py-3 px-4 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider text-white cursor-pointer ${isVotedForThis ? 'btn-voted' : 'btn-celeste'
+                    }"
+              >
+                ${btnText}
+              </button>
+            </div>
+          </article>
+        `;
+            }).join('');
+        }
+
+        // Generar destellos celestes
+        (function initSparkles() {
+            const container = document.getElementById('sparkles');
+            for (let i = 0; i < 32; i++) {
+                const s = document.createElement('div');
+                s.className = 'sparkle';
+                const size = Math.random() * 10 + 5;
+                s.style.width = size + 'px';
+                s.style.height = size + 'px';
+                s.style.left = Math.random() * 100 + '%';
+                s.style.top = Math.random() * 100 + '%';
+                s.style.setProperty('--duration', (Math.random() * 3 + 2.5) + 's');
+                s.style.setProperty('--delay', (Math.random() * 4) + 's');
+                container.appendChild(s);
+            }
+        })();
+
+        renderCandidates();
+    </script>
+</body>
+
+</html>
