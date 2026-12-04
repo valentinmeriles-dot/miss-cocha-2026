@@ -478,7 +478,7 @@
                 else if (hasVotedAny) btnText = 'VOTO COMPLETADO';
 
                 const mediaHtml = c.photo
-                    ? `<img src="${c.photo}" alt="${c.name} - ${c.title}" loading="lazy" onerror="this.parentElement.innerHTML = \`${renderPlaceholderHtml(c.title).replace(/`/g, '\\`')}\`" />`
+                    ? `<img src="${c.photo}" alt="${c.name} - ${c.title}" loading="lazy" />`
                     : renderPlaceholderHtml(c.title);
 
                 return `
